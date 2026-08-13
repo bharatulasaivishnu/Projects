@@ -1,0 +1,95 @@
+def CGPA_calculator():
+    
+    n = int(input("Enter the number of courses:"))
+    name = input("Name:")
+    program = input("Program(B.Tech,B.Sc,BCA etc...):")
+    branch = input("Branch : ")
+
+    total_credit_points = 0.0
+    total_credits = 0.0
+    CGPA = 0.0
+
+    for i in range(1,n+1):
+
+        course = input("Enter the course:")    
+        credits = float(input("Enter the number of Credits:"))    
+        percentage = float(input("Percentage:"))    
+        GP = percentage/9.5   
+        print("GP is ", round(GP,2))     
+        
+        if GP > 10:
+            print("GP is 10.00(approximately)")
+            
+        total_credit_points += GP * credits    
+        total_credits += credits
+        
+    if total_credits > 0:
+        print("\nTotal Number of Credits:",total_credits)
+        print("Total Credit Points are ",round(total_credit_points))
+        CGPA = total_credit_points / total_credits    
+        print("CGPA is : ", CGPA)
+
+    else:
+        print("No Credits")
+
+    if CGPA >= 9.5:
+        print("Grade : O (Outstanding)")
+    elif CGPA >= 9.0:
+        print("Grade : S(Excellent)")
+    elif CGPA >= 8.0:
+        print("Grade : A+(Very Good)")
+    elif CGPA >= 7.0:
+        print("Grade : A(Good)")
+    elif CGPA >= 6.0:
+        print("Grade : A(Good)")
+    elif CGPA >= 5.0:
+        print("Grade : B(Average)")
+    elif CGPA >= 4.0:
+        print("Grade : C(Satisfactory)")
+    else:
+        print("Grade : R(Not Satisfactory)")
+        print("You have to re-enroll the course")
+
+    #Honors Eligibility
+    if CGPA > 8.0:
+
+        print("You have chances to choose the Honors in your branch.")    
+                
+        print("1. Honors in Artificial Intelligence and Machine Learning")    
+        print("2. Honors in Data Science")    
+        print("3. Honors in Cloud Computing")    
+        print("4. Honors in CyberSecurity")    
+        print("5. Honors in Internet of Things(IoT)")    
+
+        choice = int(input("Enter the choice(1-5)"))    
+
+        honors = {    
+        1: "Artificial Intelligence and Machine Learning",    
+        2: "Data Science",    
+        3: "Cloud Computing",    
+        4: "CyberSecurity",    
+        5: "Internet of Things(IoT)"    
+        }    
+    
+        if choice in honors:    
+            print("You selected honors in ",honors[choice])    
+        else:    
+            print("Your choice is invalid")
+        
+    elif CGPA == 8.0:
+            print("You are just eligible for choosing honors")
+    else:
+            print("You are not eligible for Honors")
+            print("Minimum 8.0 CGPA is required for eligibility")
+            print("The Program Ends Successfully")
+        
+try:
+    CGPA_calculator()
+except ValueError:
+    print("Invalid input! Please enter the correct data type.")
+    
+except ZeroDivisionError:
+    print("Division by zero is not valid")
+    
+except Exception as e:
+        print("An unexpected error occurred:", e)
